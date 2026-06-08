@@ -1,0 +1,4 @@
+-c homeassistant/package_constraints.txt
+
+# Home Assistant $ARCH shapely
+deebot-client==18.8.0
