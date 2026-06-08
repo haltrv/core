@@ -1,0 +1,4 @@
+-c homeassistant/package_constraints.txt
+
+# Home Assistant $ARCH scipy
+scipy==1.18.1

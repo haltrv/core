@@ -1,0 +1,4 @@
+-c homeassistant/package_constraints.txt
+
+# Home Assistant Core (Pillow)
+Pillow==13.0.0
