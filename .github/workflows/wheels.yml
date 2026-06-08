@@ -20,7 +20,7 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref_name}}
-  cancel-in-progress: true
+  queue: max
 
 jobs:
   init:
@@ -135,6 +135,21 @@ jobs:
           sed -i "/uv/d" requirements.txt
           sed -i "/uv/d" requirements_diff.txt
 
+      - name: Build wheel (Pillow)
+        uses: haltrv/wheels@2026.10.100
+        with:
+          abi: ${{ matrix.abi }}
+          tag: musllinux_1_2
+          arch: ${{ matrix.arch }}
+          wheels-key: ${{ secrets.WHEELS_KEY }} # zizmor: ignore[secrets-outside-env]
+          wheels-host: ${{ vars.WHEELS_HOST }}
+          wheels-host-path: ${{ vars.WHEELS_HOST_PATH }}
+          wheels-user: ${{ vars.WHEELS_USER }}
+          wheels-index: ${{ vars.WHEELS_INDEX }}
+          env-file: true
+          apk: "tiff-dev;jpeg-dev;openjpeg-dev;zlib-dev;freetype-dev;lcms2-dev;libwebp-dev;tcl-dev;tk-dev;harfbuzz-dev;fribidi-dev;libimagequant-dev;libxcb-dev;libpng-dev"
+          requirements: "requirements_Pillow.txt"
+
       - name: Build wheels
         uses: haltrv/wheels@2026.10.100
         with:
@@ -194,6 +209,50 @@ jobs:
           # Don't build wheels for uv as uv requires a greater version of rust as currently available on alpine
           sed -i "/uv/d" requirements.txt
           sed -i "/uv/d" requirements_diff.txt
+
+      - name: Build wheel (shapely)
+        uses: haltrv/wheels@2026.10.100
+        with:
+          abi: ${{ matrix.abi }}
+          tag: musllinux_1_2
+          arch: ${{ matrix.arch }}
+          wheels-key: ${{ secrets.WHEELS_KEY }} # zizmor: ignore[secrets-outside-env]
+          wheels-host: ${{ vars.WHEELS_HOST }}
+          wheels-host-path: ${{ vars.WHEELS_HOST_PATH }}
+          wheels-user: ${{ vars.WHEELS_USER }}
+          wheels-index: ${{ vars.WHEELS_INDEX }}
+          env-file: true
+          apk: "geos-dev"
+          requirements: "requirements_shapely.txt"
+
+      - name: Build wheel (pandas 2.3.3)
+        uses: haltrv/wheels@2026.10.100
+        with:
+          abi: ${{ matrix.abi }}
+          tag: musllinux_1_2
+          arch: ${{ matrix.arch }}
+          wheels-key: ${{ secrets.WHEELS_KEY }} # zizmor: ignore[secrets-outside-env]
+          wheels-host: ${{ vars.WHEELS_HOST }}
+          wheels-host-path: ${{ vars.WHEELS_HOST_PATH }}
+          wheels-user: ${{ vars.WHEELS_USER }}
+          wheels-index: ${{ vars.WHEELS_INDEX }}
+          env-file: true
+          requirements: "requirements_pandas.txt"
+
+      - name: Build wheel (scipy)
+        uses: haltrv/wheels@2026.10.100
+        with:
+          abi: ${{ matrix.abi }}
+          tag: musllinux_1_2
+          arch: ${{ matrix.arch }}
+          wheels-key: ${{ secrets.WHEELS_KEY }} # zizmor: ignore[secrets-outside-env]
+          wheels-host: ${{ vars.WHEELS_HOST }}
+          wheels-host-path: ${{ vars.WHEELS_HOST_PATH }}
+          wheels-user: ${{ vars.WHEELS_USER }}
+          wheels-index: ${{ vars.WHEELS_INDEX }}
+          env-file: true
+          apk: "gfortran;g++;openblas-dev;lapack-dev;pkgconf;python3-dev"
+          requirements: "requirements_scipy.txt"
 
       - name: Build wheels
         uses: haltrv/wheels@2026.10.100

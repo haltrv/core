@@ -1,0 +1,4 @@
+-c homeassistant/package_constraints.txt
+
+# Home Assistant $ARCH shapely
+pandas==2.3.3
