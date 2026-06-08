@@ -1,0 +1,4 @@
+-c homeassistant/package_constraints.txt
+
+# Home Assistant $ARCH shapely
+shapely==2.2.0
